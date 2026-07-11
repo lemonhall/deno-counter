@@ -1,7 +1,5 @@
-export type DigitSize = "short" | "medium" | "long";
-
 export class Counter {
-  #value: number;
+  #value;
 
   constructor(initialValue = 0) {
     this.#value = Math.max(
@@ -10,15 +8,15 @@ export class Counter {
     );
   }
 
-  get value(): number {
+  get value() {
     return this.#value;
   }
 
-  get canIncrement(): boolean {
+  get canIncrement() {
     return this.#value < Number.MAX_SAFE_INTEGER;
   }
 
-  increment(): number {
+  increment() {
     if (this.canIncrement) {
       this.#value += 1;
     }
@@ -26,16 +24,23 @@ export class Counter {
     return this.#value;
   }
 
-  reset(): number {
+  reset() {
     this.#value = 0;
     return this.#value;
   }
 }
 
-export function getDigitSize(value: number): DigitSize {
+export function getDigitSize(value) {
   const digits = String(value).length;
 
   if (digits <= 3) return "short";
   if (digits <= 6) return "medium";
   return "long";
+}
+
+export function getCounterAction(key, repeat) {
+  if (repeat) return null;
+  if (key === " " || key === "Enter") return "increment";
+  if (key === "Escape") return "reset";
+  return null;
 }

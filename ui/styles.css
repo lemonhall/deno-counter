@@ -1,4 +1,229 @@
+:root {
+  color: #17221d;
+  background: #f3f7f5;
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 html,
 body {
+  width: 100%;
+  height: 100%;
   margin: 0;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+.counter-app {
+  display: grid;
+  grid-template-rows: 64px minmax(0, 1fr) 250px;
+  width: 100%;
+  height: 100dvh;
+  min-height: 540px;
+  padding: 0 34px 28px;
+  background: #f3f7f5;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #63716a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #efb84a;
+  box-shadow: 0 0 0 4px #f9e9c8;
+}
+
+.count-stage {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  contain: layout;
+}
+
+.count-value {
+  display: block;
+  width: 100%;
+  color: #17221d;
+  font-size: 132px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  transform-origin: center;
+}
+
+.count-value[data-size="medium"] {
+  font-size: 96px;
+}
+
+.count-value[data-size="long"] {
+  font-size: 58px;
+}
+
+.controls {
+  display: grid;
+  grid-template-rows: 174px 44px;
+  justify-items: center;
+  align-content: end;
+  gap: 12px;
+}
+
+.increment-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 164px;
+  height: 164px;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #23845b;
+  box-shadow:
+    0 16px 32px rgb(27 92 65 / 18%),
+    0 3px 8px rgb(27 92 65 / 14%);
+  cursor: pointer;
+  font-size: 46px;
+  font-weight: 650;
+  line-height: 1;
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 90ms ease;
+}
+
+.increment-button::after {
+  position: absolute;
+  inset: -1px;
+  border: 2px solid #55a985;
+  border-radius: inherit;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.increment-button:hover {
+  background: #1d7952;
+}
+
+.increment-button:active {
+  transform: translateY(3px) scale(0.985);
+  box-shadow: 0 8px 18px rgb(27 92 65 / 16%);
+}
+
+.increment-button.is-pulsing::after {
+  animation: button-ring 260ms ease-out;
+}
+
+.reset-button {
+  min-width: 74px;
+  height: 40px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #66746d;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    color 120ms ease,
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.reset-button:hover {
+  color: #27362f;
+  border-color: #d5dfda;
+  background: #e9efec;
+}
+
+.increment-button:focus-visible,
+.reset-button:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 4px;
+}
+
+.count-value.is-incrementing {
+  animation: count-increment 180ms ease-out;
+}
+
+.count-value.is-resetting {
+  animation: count-reset 180ms ease-out;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes count-increment {
+  0% {
+    opacity: 0.72;
+    transform: translateY(9px) scale(0.96);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.035);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes count-reset {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes button-ring {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

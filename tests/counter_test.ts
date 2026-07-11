@@ -1,5 +1,5 @@
-import { assertEquals, assertFalse } from "jsr:@std/assert@1";
-import { Counter, getDigitSize } from "../ui/counter.ts";
+import { assertEquals, assertFalse } from "@std/assert";
+import { Counter, getCounterAction, getDigitSize } from "../ui/counter.js";
 
 Deno.test("counter starts at zero and increments exactly", () => {
   const counter = new Counter();
@@ -28,4 +28,16 @@ Deno.test("digit sizing is stable for long values", () => {
   assertEquals(getDigitSize(9), "short");
   assertEquals(getDigitSize(9999), "medium");
   assertEquals(getDigitSize(99999999), "long");
+});
+
+Deno.test("keyboard controls map to counter actions", () => {
+  assertEquals(getCounterAction(" ", false), "increment");
+  assertEquals(getCounterAction("Enter", false), "increment");
+  assertEquals(getCounterAction("Escape", false), "reset");
+  assertEquals(getCounterAction("x", false), null);
+});
+
+Deno.test("repeated keydown events are ignored", () => {
+  assertEquals(getCounterAction(" ", true), null);
+  assertEquals(getCounterAction("Escape", true), null);
 });

@@ -3,10 +3,35 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Counter</title>
+    <title>手工计数器</title>
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
-    <script type="module" src="/app.ts"></script>
+    <main class="counter-app">
+      <header class="app-header">
+        <span class="app-mark" aria-hidden="true"></span>
+        <span class="app-label">手工计数器</span>
+      </header>
+
+      <section class="count-stage" aria-label="当前计数">
+        <output
+          id="count"
+          class="count-value"
+          data-size="short"
+          aria-live="polite"
+          aria-atomic="true"
+        >0</output>
+      </section>
+
+      <section class="controls" aria-label="计数操作">
+        <button id="increment" class="increment-button" type="button">
+          <span aria-hidden="true">+1</span>
+          <span class="sr-only">计数加一</span>
+        </button>
+        <button id="reset" class="reset-button" type="button">清零</button>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
   </body>
 </html>
