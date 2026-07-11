@@ -18,6 +18,11 @@
   "workspace": {
     "dependencies": [
       "jsr:@std/assert@1"
-    ]
+    ],
+    "packageJson": {
+      "dependencies": [
+        "npm:@tauri-apps/cli@2.11.4"
+      ]
+    }
   }
 }
