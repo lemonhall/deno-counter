@@ -144,3 +144,9 @@ deno_counter/
 - 不提供托盘常驻、开机启动、全局快捷键或始终置顶。
 - 不提供主题切换、联网、自动更新或安装程序。
 - 不使用 React、Vue、Vite、CEF 或 Electron。
+
+## 架构变更：Tauri 2 + WebView2
+
+2026-07-11 的实机验证表明，Deno Desktop 2.9.1/2.9.2 在当前 Windows 11 环境中无法可靠创建 WebView2 窗口。官方最小 HTML 示例与本项目均稳定复现构造器阻塞、白窗、标题异常和进程无响应；更换 Laufey 版本、重装 WebView2 Runtime、内嵌静态资源以及排除文件 IO 后，故障边界仍位于 Deno Desktop 的 WebView2 窗口层。
+
+经用户确认，桌面外壳改为 Tauri 2，继续使用 Windows 系统 WebView2。计数状态、HTML/CSS/JavaScript 界面、交互动效、自定义图标和无持久化要求保持不变；窗口仍为 420 x 590、标准标题栏、禁止缩放。静态前端由 Tauri 直接打包，不再启动 Deno HTTP 服务，也不捆绑 Chromium。

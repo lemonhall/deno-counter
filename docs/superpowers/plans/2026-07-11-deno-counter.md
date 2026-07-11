@@ -10,6 +10,61 @@
 
 ---
 
+## Architecture Change: Tauri 2 + WebView2
+
+The Deno Desktop shell is retired after Deno 2.9.1/2.9.2, multiple Laufey versions, the official minimal HTML example, embedded assets, and a repaired WebView2 Runtime all reproduced the same blocking white-window failure. The user approved replacing only the desktop shell with Tauri 2 while retaining the existing framework-free UI, in-memory counter behavior, animation, accessibility, and custom icon.
+
+The replacement uses Tauri's system WebView2 runtime, packages `ui/` directly through `frontendDist`, and fixes the native window at 420 x 590 with resizing disabled. New work follows TDD: configuration and static-asset tests must fail before the Tauri project and relative asset paths are added. Final verification requires the JavaScript tests, Rust checks/tests, a release build, and an actual launch that remains running and renders non-white content.
+
+### Migration Task 1: Record and test the new desktop contract
+
+**Files:**
+- Modify: `docs/superpowers/specs/2026-07-11-deno-counter-design.md`
+- Modify: `docs/superpowers/plans/2026-07-11-deno-counter.md`
+- Modify: `tests/config_test.ts`
+
+- [ ] Add this architecture-change record and commit it independently.
+- [ ] Replace the Deno Desktop configuration assertions with Tauri 2 assertions for identifier, title, 420 x 590 dimensions, disabled resizing, `frontendDist`, and custom Windows icons.
+- [ ] Add an HTML assertion requiring relative stylesheet and module-script URLs.
+- [ ] Run the focused tests and confirm they fail because the Tauri files do not exist and the current URLs are absolute.
+
+### Migration Task 2: Add the minimal Tauri shell
+
+**Files:**
+- Create: `package.json`
+- Create: `src-tauri/Cargo.toml`
+- Create: `src-tauri/build.rs`
+- Create: `src-tauri/src/main.rs`
+- Create: `src-tauri/src/lib.rs`
+- Create: `src-tauri/tauri.conf.json`
+- Create: `src-tauri/capabilities/default.json`
+- Create: `src-tauri/icons/icon.ico`
+- Create: `src-tauri/icons/icon.png`
+- Modify: `ui/index.html`
+- Modify: `.gitignore`
+
+- [ ] Configure Tauri 2.11 with `frontendDist` pointing to `../ui`, no frontend build command, and the required fixed native window.
+- [ ] Use the default Windows WebView2 backend and existing icon artwork; do not add CEF, React, Vue, or Vite.
+- [ ] Change UI resource URLs to relative paths so packaged assets resolve under the Tauri protocol.
+- [ ] Run the focused tests until green, then run all existing counter tests.
+
+### Migration Task 3: Retire Deno Desktop and verify the executable
+
+**Files:**
+- Modify: `deno.json`
+- Modify: `README.md`
+- Retire: `main.ts`
+- Retire: `server.ts`
+- Retire: `tests/server_test.ts`
+
+- [ ] Keep Deno only as the lightweight JavaScript test runner and formatter; remove Desktop build/dev tasks and obsolete server tests.
+- [ ] Run `deno task check`, `deno task test`, `cargo test`, `cargo check`, and `npm run tauri build`.
+- [ ] Launch the release executable and verify it stays running, renders the counter, uses a standard title bar and custom icon, and cannot be resized.
+- [ ] Exercise mouse and keyboard counting/reset behavior and capture a screenshot for visual QA.
+- [ ] Document the verified executable and installer paths in `README.md`.
+
+---
+
 ## File Map
 
 - `deno.json`: tasks and Desktop metadata.
