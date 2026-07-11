@@ -8,8 +8,8 @@
   "tasks": {
     "dev": "deno desktop --hmr main.ts",
     "check": "deno fmt --check deno.json main.ts server.ts ui tests && deno lint main.ts server.ts ui tests && deno check --desktop main.ts server.ts ui/counter.js ui/app.js",
-    "test": "deno test --allow-read",
-    "build": "deno desktop --output dist/HandCounter.exe main.ts"
+    "test": "deno test --allow-read tests/config_test.ts tests/counter_test.ts && deno test --deny-read tests/server_test.ts",
+    "build": "deno desktop --output dist/HandCounter --include ui main.ts"
   },
   "desktop": {
     "app": {
@@ -21,7 +21,7 @@
     },
     "backend": "webview",
     "output": {
-      "windows": "./dist/HandCounter.exe"
+      "windows": "./dist/HandCounter"
     }
   }
 }

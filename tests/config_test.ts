@@ -9,6 +9,8 @@ Deno.test("desktop config uses WebView2 and the fixed app identity", async () =>
   assertEquals(config.desktop.backend, "webview");
   assertEquals(config.desktop.app.identifier, "me.lemonhall.counter");
   assertEquals(config.desktop.app.icons.windows, "./assets/counter.ico");
+  assertEquals(config.desktop.output.windows, "./dist/HandCounter");
+  assertEquals(config.tasks.build.includes("--include ui"), true);
 });
 
 Deno.test("Windows icon contains the required bitmap frames", async () => {
